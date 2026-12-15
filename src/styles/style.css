@@ -1,0 +1,130 @@
+/* ---------------------------------------------------------------------------
+   STARTER STYLESHEET.
+   This is a minimal stand-in so the project runs on its own.
+   REPLACE this file (and responsive.css) with your original css/style.css and
+   css/responsive.css from the HTML version. All class names here (tv-*) are the
+   same ones your HTML used, plus a few extra ones marked "NEW" at the bottom
+   that you should copy into your own file.
+--------------------------------------------------------------------------- */
+:root {
+  --ink-navy: #12303a;
+  --deep-teal: #0f766e;
+  --amber: #b45309;
+  --danger: #b91c1c;
+  --secondary-text: #5b6b73;
+  --body-text: #1f2a30;
+  --page-bg: #f3f5f4;
+  --sheet-bg: #ffffff;
+  --line: #dde3e2;
+}
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin: 0; font-family: 'Inter', system-ui, sans-serif; color: var(--body-text); background: var(--page-bg); font-size: 15px; line-height: 1.5; }
+h1, h2, h3, h4 { font-family: 'Manrope', 'Inter', sans-serif; color: var(--ink-navy); margin: 0 0 0.5rem; }
+p { margin: 0 0 0.75rem; }
+a { color: var(--deep-teal); }
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.82em; }
+.tv-hidden { display: none !important; }
+.tv-divider { border: 0; border-top: 1px solid var(--line); margin: 0.85rem 0; }
+
+/* Shell */
+.tv-workspace-shell { min-height: 100%; display: flex; flex-direction: column; }
+.tv-topbar { background: #16323b; color: #fff; position: sticky; top: 0; z-index: 30; }
+.tv-topbar-inner { display: flex; justify-content: space-between; align-items: center; padding: 0.55rem 1.1rem; gap: 1rem; flex-wrap: wrap; }
+.tv-wordmark { display: inline-flex; align-items: center; gap: 0.5rem; }
+.tv-wordmark-text { font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--ink-navy); }
+.tv-wordmark-dark .tv-wordmark-text { color: #fff; }
+.tv-wordmark-text .accent { color: #5eead4; }
+.tv-workspace-badge { font-size: 0.68rem; letter-spacing: 0.04em; background: #22424d; color: #a7c7c8; padding: 0.2rem 0.5rem; border-radius: 4px; }
+.tv-lang-toggle { display: inline-flex; border: 1px solid #365c68; border-radius: 6px; overflow: hidden; }
+.tv-lang-btn { background: transparent; color: #a7c7c8; border: 0; padding: 0.25rem 0.6rem; cursor: pointer; font: inherit; font-size: 0.78rem; }
+.tv-lang-btn.active { background: #365c68; color: #fff; }
+.tv-btn-signout { background: #22424d; color: #fff; border-color: #365c68; }
+.tv-mobile-menu-btn { display: none; background: transparent; color: #fff; border: 1px solid #365c68; border-radius: 6px; padding: 0.3rem 0.4rem; cursor: pointer; }
+
+.tv-workspace-body { display: flex; flex: 1; min-height: 0; }
+.tv-sidebar { width: 230px; background: #fff; border-right: 1px solid var(--line); display: flex; flex-direction: column; flex-shrink: 0; }
+.tv-sidebar-nav { display: flex; flex-direction: column; padding: 0.75rem; gap: 2px; flex: 1; }
+.tv-sidebar-link { padding: 0.55rem 0.75rem; border-radius: 6px; text-decoration: none; color: var(--body-text); font-size: 0.9rem; }
+.tv-sidebar-link:hover { background: #eef3f2; }
+.tv-sidebar-link.active { background: var(--ink-navy); color: #fff; font-weight: 600; }
+.tv-sidebar-footer { padding: 0.75rem 1rem; font-size: 0.75rem; color: var(--secondary-text); border-top: 1px solid var(--line); }
+.tv-sidebar-backdrop { display: none; }
+.tv-main-content { flex: 1; min-width: 0; padding: 1.4rem 1.6rem 3rem; }
+
+/* Layout helpers */
+.tv-page-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
+.tv-sheet, .tv-sheet-padded { background: var(--sheet-bg); border: 1px solid var(--line); border-radius: 8px; }
+.tv-sheet-padded { padding: 1.1rem 1.2rem; }
+.tv-split-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; align-items: start; }
+.tv-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1rem; }
+.tv-filter-bar { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: center; }
+.tv-empty-state { padding: 2rem 1rem; text-align: center; color: var(--secondary-text); }
+
+/* Metrics */
+.tv-metric-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 1px solid var(--line); border-radius: 8px; background: #fff; margin-bottom: 1.15rem; overflow: hidden; }
+.tv-metric-cell { padding: 0.9rem 1rem; border-right: 1px solid var(--line); }
+.tv-metric-cell:last-child { border-right: 0; }
+.tv-metric-label { font-size: 0.78rem; color: var(--secondary-text); }
+.tv-metric-value { font-family: 'Manrope', sans-serif; font-size: 1.8rem; font-weight: 800; }
+
+/* Buttons */
+.tv-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.5rem 0.95rem; border-radius: 6px; border: 1px solid transparent; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+.tv-btn-sm { padding: 0.32rem 0.65rem; font-size: 0.8rem; }
+.tv-btn-primary { background: var(--deep-teal); color: #fff; }
+.tv-btn-secondary { background: #fff; color: var(--ink-navy); border-color: #b9c6c4; }
+.tv-btn-danger { background: var(--danger); color: #fff; }
+.tv-btn-ghost { background: transparent; color: var(--ink-navy); }
+.tv-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.tv-btn:focus-visible, .tv-input:focus-visible, .tv-select:focus-visible, .tv-textarea:focus-visible, .tv-sidebar-link:focus-visible { outline: 2px solid var(--deep-teal); outline-offset: 2px; }
+
+/* Forms */
+.tv-field { margin-bottom: 0.85rem; }
+.tv-label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.25rem; }
+.tv-required { color: var(--danger); }
+.tv-input, .tv-select, .tv-textarea { width: 100%; padding: 0.5rem 0.65rem; border: 1px solid #b9c6c4; border-radius: 6px; font: inherit; font-size: 0.9rem; background: #fff; color: var(--body-text); }
+.tv-textarea { min-height: 90px; resize: vertical; }
+
+/* Tables */
+.tv-table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.tv-sheet-padded .tv-table-wrap { border: 0; }
+.tv-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.tv-table th { text-align: left; padding: 0.6rem 0.75rem; background: #f0f4f3; color: var(--secondary-text); font-size: 0.76rem; font-weight: 600; white-space: nowrap; }
+.tv-table td { padding: 0.6rem 0.75rem; border-top: 1px solid var(--line); vertical-align: top; }
+
+/* Badges, notices */
+.tv-status-stamp { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 4px; font-size: 0.74rem; font-weight: 600; white-space: nowrap; border: 1px solid transparent; }
+.tone-info { background: #e0f0fb; color: #0c5a8a; border-color: #b6dbf2; }
+.tone-warn { background: #fdf0d5; color: #8a5300; border-color: #f2d79a; }
+.tone-ok { background: #dcf3ea; color: #0b6b4d; border-color: #a9dcc7; }
+.tone-danger { background: #fde4e4; color: #9a1b1b; border-color: #f3b4b4; }
+.tone-muted { background: #eceff0; color: #4a5a60; border-color: #d3dadc; }
+.tv-notice { padding: 0.7rem 0.9rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.88rem; border: 1px solid; }
+.tv-notice-info { background: #e8f3fb; border-color: #b6dbf2; }
+.tv-notice-success { background: #e4f6ee; border-color: #a9dcc7; }
+.tv-notice-danger { background: #fde9e9; border-color: #f3b4b4; color: #7f1717; }
+
+/* Modal */
+.tv-modal-backdrop { position: fixed; inset: 0; background: rgba(10, 25, 30, 0.55); display: flex; align-items: center; justify-content: center; z-index: 60; padding: 1rem; }
+.tv-modal { background: #fff; border-radius: 10px; width: 100%; max-width: 520px; max-height: 90vh; overflow: auto; padding: 1.2rem; }
+.tv-modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem; }
+
+/* Timeline */
+.tv-timeline { list-style: none; margin: 0; padding: 0 0 0 1rem; border-left: 2px solid var(--line); }
+.tv-timeline li { position: relative; padding: 0 0 1rem 0.9rem; }
+.tv-timeline li::before { content: ''; position: absolute; left: -1.45rem; top: 0.35rem; width: 10px; height: 10px; border-radius: 50%; background: var(--deep-teal); }
+
+/* ---- NEW classes used by the React version: copy these into your own style.css ---- */
+.tv-modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.5rem; }
+.tv-pagination { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.75rem; font-size: 0.82rem; color: var(--secondary-text); }
+.tv-page-indicator { display: inline-flex; align-items: center; padding: 0 0.4rem; }
+.tv-action-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.tv-action-list li { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.tv-action-list li:first-child { border-top: 0; }
+.tv-action-text { flex: 1; min-width: 180px; font-size: 0.9rem; }
+.tv-action-ref { color: var(--secondary-text); }
+.tv-ref-pill { background: #eef3f2; border: 1px solid var(--line); border-radius: 4px; padding: 0.15rem 0.5rem; }
+.tv-note { padding: 0.6rem 0; border-top: 1px solid var(--line); }
+.tv-note-meta { font-size: 0.75rem; color: var(--secondary-text); margin-top: 2px; }
+.tv-auth-page { min-height: 100%; display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
+.tv-auth-card { width: 100%; max-width: 420px; }

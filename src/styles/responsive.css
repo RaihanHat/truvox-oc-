@@ -1,0 +1,13 @@
+/* STARTER responsive rules. Replace with your original responsive.css. */
+@media (max-width: 900px) {
+  .tv-split-grid, .tv-grid-2 { grid-template-columns: 1fr; }
+  .tv-main-content { padding: 1rem 0.9rem 2.5rem; }
+  .tv-mobile-menu-btn { display: inline-flex; }
+  .tv-sidebar { position: fixed; top: 0; bottom: 0; left: 0; z-index: 50; transform: translateX(-100%); transition: transform 0.2s ease; padding-top: 3.5rem; }
+  .tv-sidebar.open { transform: translateX(0); }
+  .tv-sidebar-backdrop { display: block; position: fixed; inset: 0; background: rgba(10, 25, 30, 0.45); z-index: 40; }
+  .tv-metric-cell { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tv-sidebar { transition: none; }
+}
